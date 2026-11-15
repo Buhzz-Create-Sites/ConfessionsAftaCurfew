@@ -433,7 +433,8 @@ function CACChip(actx, out) {
     { id: 'hater', label: 'HATER', e: '😒' }
   ];
 
-  const GAME_LEN = 120;     // seconds from 9 PM to midnight
+  // ?test=1&midnight=1 makes a 15 second night so you can record the midnight screens
+  const GAME_LEN = (/[?&]test=1/.test(location.search) && /[?&]midnight=1/.test(location.search)) ? 15 : 120;
   const OT_LEN = 45;        // seconds from midnight to 1 AM
 
   let st = 'title', last = 0;
