@@ -341,7 +341,7 @@ function CACChip(actx, out) {
   const LEADERS_UPDATED = '';
   const CONTEST_START = Date.UTC(2026, 11, 1, 5, 0, 0);   // Dec 1, 2026 12:00 AM Eastern
   const CONTEST_END = Date.UTC(2027, 0, 1, 5, 0, 0);      // Jan 1, 2027 12:00 AM Eastern
-  const TEST_MODE = /[?&]test=1/.test(location.search);
+  const TEST_MODE = false; // test mode turned off for the live contest
   function contestLive() { const n = Date.now(); return TEST_MODE || (n >= CONTEST_START && n < CONTEST_END); }
   (function initBanner() {
     const n = Date.now(), b = $('banner');
@@ -434,7 +434,7 @@ function CACChip(actx, out) {
   ];
 
   // ?test=1&midnight=1 makes a 15 second night so you can record the midnight screens
-  const GAME_LEN = (/[?&]test=1/.test(location.search) && /[?&]midnight=1/.test(location.search)) ? 15 : 120;
+  const GAME_LEN = 120;
   const OT_LEN = 45;        // seconds from midnight to 1 AM
 
   let st = 'title', last = 0;
@@ -605,23 +605,39 @@ function CACChip(actx, out) {
     if (wantSms && !phone) { $('suErr').textContent = 'Add your phone number to get texts, or uncheck the box.'; return; }
     $('suGo').disabled = true; $('suErr').textContent = 'Sending...';
     const props = { ig_username: ig, signup_source: 'Make It Rain Game' };
-    try {
-      await kpost('subscriptions', { data: { type: 'subscription', attributes: { custom_source: 'Make It Rain Game',
-        profile: { data: { type: 'profile', attributes: { email, ...(phone ? { phone_number: phone } : {}), properties: props,
-          subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } } } },
-        relationships: { list: { data: { type: 'list', id: KL_EMAIL_LIST } } } } });
-      if (wantSms) {
-        await kpost('subscriptions', { data: { type: 'subscription', attributes: { custom_source: 'Make It Rain Game',
-          profile: { data: { type: 'profile', attributes: { email, phone_number: phone, properties: props,
-            subscriptions: { sms: { marketing: { consent: 'SUBSCRIBED' } } } } } } },
-          relationships: { list: { data: { type: 'list', id: KL_SMS_LIST } } } } });
-      }
-      await kpost('events', { data: { type: 'event', attributes: { properties: { ig_username: ig, game: 'Make It Rain Before Curfew' },
-        metric: { data: { type: 'metric', attributes: { name: 'Requested Game Code' } } },
-        profile: { data: { type: 'profile', attributes: { email, properties: props } } } } } });
+    const fails = [];
+    async function tryPost(label, path, body) { try { await kpost(path, body); return true; } catch (e) { fails.push(label + ': ' + (e && e.message || e)); return false; } }
+    // each call runs on its own so one problem does not block the rest
+    await tryPost('email', 'subscriptions', { data: { type: 'subscription', attributes: { custom_source: 'Make It Rain Game',
+      profile: { data: { type: 'profile', attributes: { email, properties: props,
+        subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } } } },
+      relationships: { list: { data: { type: 'list', id: KL_EMAIL_LIST } } } } });
+    if (wantSms) {
+      await tryPost('sms', 'subscriptions', { data: { type: 'subscription', attributes: { custom_source: 'Make It Rain Game',
+        profile: { data: { type: 'profile', attributes: { phone_number: phone, properties: props,
+          subscriptions: { sms: { marketing: { consent: 'SUBSCRIBED' } } } } } } },
+        relationships: { list: { data: { type: 'list', id: KL_SMS_LIST } } } } });
+    }
+    const evOK = await tryPost('event', 'events', { data: { type: 'event', attributes: { properties: { ig_username: ig, game: 'Make It Rain Before Curfew' },
+      metric: { data: { type: 'metric', attributes: { name: 'Requested Game Code' } } },
+      profile: { data: { type: 'profile', attributes: { email, properties: props } } } } } });
+    if (evOK && !fails.length) {
       $('suForm').classList.add('hidden'); $('suDone').classList.remove('hidden');
-    } catch (err) {
-      $('suErr').textContent = 'Something went wrong. Try again, or DM @confessionsaftacurfew for your code.';
+    } else {
+      // backup: save the signup so it is not lost, then let them in right away
+      let saved = false;
+      try {
+        const r = await fetch('https://formspree.io/f/xbdwowlb', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: 'CAC Game Signup (backup)', email, phone: phone || '', text_consent: wantSms ? 'YES, checked the text box' : 'no', ig_username: ig, problem: fails.join(' | ') || 'none' }) });
+        saved = r.ok;
+      } catch (e) {}
+      if (saved || evOK) {
+        unlock(); $('signup').classList.add('hidden');
+        if (st === 'over') { $('over').classList.add('hidden'); }
+        $('title').classList.remove('hidden'); $('err').textContent = 'You are in. Your scores count now. Welcome to the Tribe.';
+      } else {
+        $('suErr').textContent = 'Something went wrong. Check your connection and try again, or DM @confessionsaftacurfew for your code.';
+      }
     }
     $('suGo').disabled = false;
   };
