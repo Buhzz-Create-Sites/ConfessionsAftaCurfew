@@ -63,6 +63,9 @@
   .lb h3{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:24px;margin:0 0 6px;color:var(--gold);text-align:center}
   .lb ol{margin:0;padding-left:22px;font-size:14px;line-height:1.7}
   .lb ol b{float:right;color:var(--gold)}
+  .lb .house{display:flex;justify-content:space-between;font-size:13px;color:#ddd;border-top:1px dashed rgba(255,45,143,.45);margin-top:6px;padding-top:6px}
+  .lb .house b{color:#ff2d8f}
+  .lb .house span small{display:block;font-size:10px;color:#aaa}
   .lb .upd{font-size:11px;color:#aaa;text-align:center;margin-top:4px}
   .links{font-size:12.5px;margin:10px 0 4px}
   .practice{font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;color:var(--gold);line-height:1.1}
@@ -338,7 +341,8 @@ function CACChip(actx, out) {
   // ====== CONTEST SETTINGS ======
   // Leaderboard: update weekly. Format: ['igusername', score]
   const LEADERS = [['eldotgoon', 70000], ['_bel.g', 59660], ['Rellgz_westphila', 42611], ['b.mafia.1', 37770], ['bigdan_btg', 32101], ['k.harrisonjr8732', 31075], ['Face_215_', 20950], ['quair_ramik', 6420]];
-  const LEADERS_UPDATED = 'Dec 6';
+  const LEADERS_UPDATED = 'Dec 30';
+  const HOUSE = [['samnbuhzz', 52710]];
   const CONTEST_START = Date.UTC(2026, 11, 1, 5, 0, 0);   // Dec 1, 2026 12:00 AM Eastern
   const CONTEST_END = Date.UTC(2027, 0, 1, 5, 0, 0);      // Jan 1, 2027 12:00 AM Eastern
   const TEST_MODE = false; // test mode turned off for the live contest
@@ -354,6 +358,7 @@ function CACChip(actx, out) {
     const ol = $('lbList');
     if (!LEADERS.length) { ol.outerHTML = '<div style="font-size:13px;color:#ddd;text-align:center">Leaderboard updates every week starting December 1.</div>'; return; }
     LEADERS.slice(0, 10).forEach(([n, sc]) => { const li = document.createElement('li'); li.textContent = '@' + n; const b = document.createElement('b'); b.textContent = Number(sc).toLocaleString(); li.appendChild(b); ol.appendChild(li); });
+    HOUSE.forEach(([n, sc]) => { const d = document.createElement('div'); d.className = 'house'; const sp = document.createElement('span'); sp.textContent = '\u{1F3E0} @' + n; const sm = document.createElement('small'); sm.textContent = 'House Score (not eligible to win)'; sp.appendChild(sm); const b = document.createElement('b'); b.textContent = Number(sc).toLocaleString(); d.appendChild(sp); d.appendChild(b); ol.after(d); });
     $('lbUpd').textContent = LEADERS_UPDATED ? 'Updated ' + LEADERS_UPDATED : '';
   })();
 
