@@ -929,15 +929,81 @@
       #notyourfolk h2 { font-size: clamp(3rem, 18vw, 5rem) !important; }
     }
   </style>
+<style>
+  /* ===== APP SHELL (new.html) ===== */
+  .hamburger, .mobile-menu { display: none !important; }
+  .view { display: none; }
+  .view.active { display: block; animation: viewIn .25s ease; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .view.active .reveal { opacity: 1 !important; transform: none !important; }
+  .nav-links a.active, .nav-logo.active { color: var(--pink-hot) !important; }
+  .nav-links { display: flex !important; }
+  .tabbar { display: none; }
+  @media (max-width: 900px) {
+    .nav-links { display: none !important; }
+    .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; background: rgba(14,0,26,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid rgba(255,45,143,0.25); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
+    .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(255,255,255,0.6); text-decoration: none; font-family: 'DM Sans', sans-serif; font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase; padding: 4px 0; }
+    .tabbar a .tb-ic { font-size: 1.25rem; line-height: 1.2; }
+    .tabbar a.active { color: var(--pink-hot); }
+    body { padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important; }
+    #tip-modal, #preorder-modal, .ep-modal { z-index: 100000 !important; }
+  }
+  /* quick actions */
+  .quick { margin-top: 22px; }
+  .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sale-banner { max-width: 1100px; margin: 0 auto 10px; padding: 26px 20px 8px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .sb-k { font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase; color: #ffd23f; }
+  .sb-t { font-family: 'Bebas Neue', Impact, sans-serif; font-size: clamp(2.6rem, 8vw, 4.2rem); letter-spacing: 2px; color: var(--pink-hot); line-height: 1; }
+  .sb-s { color: var(--text-muted); font-size: 0.9rem; }
+  @media (max-width: 900px) { #latest { padding: 28px 18px 40px !important; } #latest .reveal[style*="margin-bottom: 50px"] { margin-bottom: 26px !important; } #latest h1 { letter-spacing: 1px !important; } #latest .container { width: 100% !important; max-width: 100% !important; min-width: 0 !important; } #latest .latest-grid { grid-template-columns: 1fr !important; gap: 30px !important; } #latest .latest-grid > * { min-width: 0 !important; } #latest span:not(.q-ic):not(.q-t):not(.q-s) { letter-spacing: 3px !important; } .quick .q-t { letter-spacing: 1px !important; } .quick .q-s { letter-spacing: normal !important; } html, body { overflow-x: hidden; } }
+  .q-card { display: flex; flex-direction: column; gap: 6px; padding: 20px 18px; background: rgba(61,0,104,0.35); border: 1px solid rgba(255,45,143,0.22); text-decoration: none; color: #fff; transition: transform .2s, border-color .2s; }
+  .q-card:hover { transform: translateY(-3px); border-color: var(--pink-hot); }
+  .q-card.hot { background: linear-gradient(135deg, rgba(255,45,143,0.35), rgba(61,0,104,0.5)); }
+  .q-ic { font-size: 1.5rem; }
+  .q-t { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.5rem; letter-spacing: 1px; }
+  .q-s { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+  /* episodes */
+  .ep-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 22px; }
+  .ep-link { padding: 10px 18px; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: #fff; font-family: 'DM Sans', sans-serif; }
+  .ep-link.yt { background: linear-gradient(135deg, var(--pink-hot), #cc0070); }
+  .ep-link.sp { background: linear-gradient(135deg, #1DB954, #148a3d); }
+  .row-title { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.6rem; letter-spacing: 1px; color: #fff; margin: 8px 0 12px; font-weight: normal; }
+  .ep-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-bottom: 26px; }
+  .ep-row > * { scroll-snap-align: start; }
+  .ep-tools { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+  #epSearch { width: 100%; max-width: 460px; padding: 12px 16px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,45,143,0.3); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; }
+  #epSearch:focus { border-color: var(--pink-hot); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { padding: 8px 14px; border: 1px solid rgba(255,45,143,0.35); background: transparent; color: rgba(255,255,255,0.75); font-family: 'DM Sans', sans-serif; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+  .chip.on { background: var(--pink-hot); color: #fff; border-color: var(--pink-hot); }
+  .ep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 40px; }
+  .ep-tile { display: flex; flex-direction: column; background: rgba(61,0,104,0.3); border: 1px solid rgba(255,45,143,0.18); padding: 0; cursor: pointer; text-align: left; color: #fff; transition: transform .2s, border-color .2s; }
+  .ep-tile:hover { transform: translateY(-3px); border-color: var(--pink-hot); }
+  .ep-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16/9; background: #1a0030 center/cover no-repeat; }
+  .ep-badge { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,0.7); color: #fff; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 0.95rem; letter-spacing: 1px; padding: 2px 8px; }
+  .ep-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 56px; height: 56px; border-radius: 50%; background: rgba(255,45,143,0.9); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; padding-left: 4px; box-shadow: 0 6px 24px rgba(0,0,0,0.5); }
+  .ep-meta { padding: 12px 14px 14px; }
+  .ep-t { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; line-height: 1.35; font-weight: 500; }
+  .ep-none { color: var(--text-muted); margin-bottom: 30px; }
+  .yt-lazy { border: 0; padding: 0; cursor: pointer; background: #1a0030 center/cover no-repeat; display: block; }
+  /* modal */
+  .ep-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 100000; align-items: center; justify-content: center; padding: 16px; }
+  .ep-modal.open { display: flex; }
+  .ep-modal-box { position: relative; width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; background: #12001f; border: 1px solid rgba(255,45,143,0.35); }
+  .ep-frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; }
+  .ep-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .ep-info { padding: 18px 20px 20px; }
+  .ep-close { position: absolute; right: 8px; top: 6px; z-index: 2; background: rgba(0,0,0,0.6); color: #fff; border: 0; font-size: 2rem; width: 44px; height: 44px; cursor: pointer; }
+  /* more */
+  .more-menu { padding: 50px 20px 20px; position: relative; z-index: 1; }
+  .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .m-card { padding: 18px; background: rgba(61,0,104,0.35); border: 1px solid rgba(255,45,143,0.22); color: #fff; text-decoration: none; font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.3rem; letter-spacing: 1px; }
+  .m-card:hover { border-color: var(--pink-hot); }
+  @media (max-width: 900px) { .more-grid { grid-template-columns: 1fr 1fr; } }
+</style>
 </head>
 <body>
-
-
-
-
-
-
-  <script>
+<script>
     // Position nav below announcement bar
     function positionNav() {
       var bar = document.getElementById('announcement-bar');
@@ -955,26 +1021,14 @@
   <!-- NAV -->
   <nav>
     <div style="display:flex; align-items:center; gap:10px;">
-      <a href="#" class="nav-logo">CAC</a>
+      <a href="#home" class="nav-logo" data-tab="home">CAC</a>
       <button onclick="document.getElementById('tip-modal').style.display='flex'" style="background:linear-gradient(135deg,#ff2d8f,#cc0070); color:white; border:none; padding:7px 16px; font-family:'DM Sans',sans-serif; font-weight:500; font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; cursor:pointer; clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); box-shadow:0 3px 14px rgba(255,45,143,0.45); white-space:nowrap; flex-shrink:0;">💚 Tip The Podcast</button>
       <button onclick="document.getElementById('preorder-modal').style.display='flex'" style="background:linear-gradient(135deg,#f5c842,#cc9900); color:#1a0030; border:none; padding:7px 16px; font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; cursor:pointer; clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); box-shadow:0 3px 14px rgba(245,200,66,0.45); white-space:nowrap; flex-shrink:0;">📖 Buy My Book</button>
     </div>
     <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links">
-      <li><a href="#latest">Latest</a></li>
-      <li><a href="#listen">Episodes</a></li>
-      <li><a href="#game">Game</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#confess">Confess</a></li>
-      <li><a href="#ask">Ask Us</a></li>
-      <li><a href="#book">Book</a></li>
-      <li><a href="#tribe">Tribe</a></li>
-      <li><a href="#merch">Merch</a></li>
-      <li><a href="#buhzz">Buhzz</a></li>
-      <li><a href="#notyourfolk">Author</a></li>
-    </ul>
+    <ul class="nav-links"><li><a href="#watch" data-tab="watch">Watch</a></li><li><a href="#confess" data-tab="confess">Confess</a></li><li><a href="#shop" data-tab="shop">Shop</a></li><li><a href="#tribe" data-tab="tribe">Tribe</a></li><li><a href="#more" data-tab="more">More</a></li></ul>
   </nav>
 
 
@@ -996,23 +1050,10 @@
     <a href="#notyourfolk" onclick="document.getElementById('mobileMenu').classList.remove('open')">Author</a>
   </div>
 
-  <!-- LATEST EPISODE + COUNTDOWN (LANDING SECTION) -->
-  <!-- GAME GIVEAWAY -->
-  <section id="game" style="padding: 36px 20px 44px; position: relative; z-index: 1; background: radial-gradient(ellipse at 50% 30%, rgba(255,45,143,0.18), rgba(26,0,48,0.95) 70%); border-top: 1px solid rgba(255,45,143,0.25); border-bottom: 1px solid rgba(255,45,143,0.25);">
-    <div class="container" style="max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; text-align: center;">
-      <div style="flex: 1 1 320px; max-width: 460px;">
-        <span class="section-label" id="gameLabel">Contest Closed · Congrats @eldotgoon</span>
-        <h2 class="section-title" style="margin-top:8px;">Make It Rain Before Curfew</h2>
-        <p style="color: var(--text-muted); line-height: 1.8; margin: 14px 0 24px;">The December contest is over and <b style="color:#ffd23f">@eldotgoon</b> took home the CAC bookbag with 70,000 points. More games and giveaways are coming, so stay tuned. The game is still open. Play it, then send it to a friend and challenge them.</p>
-        <a href="game.html" id="gameBtn" class="btn-primary" style="display:inline-block; font-size:0.85rem; padding:16px 40px;">Play Now</a>
-        <a href="#" id="challengeBtn" class="btn-primary" style="display:inline-block; font-size:0.85rem; padding:16px 32px; background:linear-gradient(135deg,#ffd23f,#e6b800); color:#1a0030;" onclick="event.preventDefault(); var t='Play Make It Rain Before Curfew, the Confessions Afta Curfew game, and try to beat my score.', u='https://buhzz.com/game.html', el=this; if (navigator.share) { navigator.share({title:'The CAC Game', text:t, url:u}).catch(function(){}); } else if (navigator.clipboard) { navigator.clipboard.writeText(t+' '+u).then(function(){ el.textContent='Link Copied'; setTimeout(function(){ el.textContent='Challenge A Friend'; },2500); }); } else { prompt('Copy this and send it to a friend:', t+' '+u); }">Challenge A Friend</a>
-        <div style="margin-top:14px; font-size:0.8rem;"><a href="rules.html" style="color: var(--text-muted);">Official Rules</a></div>
-      </div>
-      <img src="data:image/webp;base64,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" alt="The official Confessions Afta Curfew bookbag" style="width: 200px; max-width: 42%; height: auto; order: 2; filter: drop-shadow(0 12px 30px rgba(255,45,143,0.45));">
-    </div>
-  </section>
-
-  <section id="latest" style="padding: 60px 40px 60px; position: relative; z-index: 1; min-height: calc(100vh - 96px); display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at 50% 0%, var(--purple-bright) 0%, var(--purple-mid) 30%, var(--purple-deep) 70%);">
+  
+<div class="tabbar" role="navigation" aria-label="Main"><a href="#watch" data-tab="watch"><span class="tb-ic">&#9654;</span><span class="tb-l">Watch</span></a><a href="#confess" data-tab="confess"><span class="tb-ic">&#9742;</span><span class="tb-l">Confess</span></a><a href="#shop" data-tab="shop"><span class="tb-ic">&#128717;</span><span class="tb-l">Shop</span></a><a href="#tribe" data-tab="tribe"><span class="tb-ic">&#9733;</span><span class="tb-l">Tribe</span></a><a href="#more" data-tab="more"><span class="tb-ic">&#8943;</span><span class="tb-l">More</span></a></div>
+<main class="view" data-view="home" id="view-home">
+  <section id="latest" style="padding: 60px 40px 60px; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at 50% 0%, var(--purple-bright) 0%, var(--purple-mid) 30%, var(--purple-deep) 70%);">
     <div class="stars"></div>
     <div class="container" style="position:relative; z-index:1;">
 
@@ -1031,17 +1072,18 @@
           <span style="font-size:0.65rem; letter-spacing:5px; text-transform:uppercase; color:var(--pink-hot); display:block; margin-bottom:12px;">Now Streaming</span>
           <h2 style="font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:3px; margin-bottom:20px;">Latest Episode</h2>
           <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border: 2px solid rgba(255,45,143,0.3); box-shadow: 0 0 40px rgba(255,45,143,0.2);">
-            <iframe
-              style="position:absolute; top:0; left:0; width:100%; height:100%;"
-              src="https://www.youtube.com/embed/oVKqyETI6zM"
-              title="CAC Episode 19, Who Got Philly Outside Part 2 ft. Mo B Outside"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+            <button class="yt-lazy" data-vid="oVKqyETI6zM" aria-label="Play CAC Episode 19, Who Got Philly Outside Part 2 ft. Mo B Outside" style="position:absolute; top:0; left:0; width:100%; height:100%; background-image:url(https://i.ytimg.com/vi/oVKqyETI6zM/hqdefault.jpg);"><span class="ep-play">&#9654;</span></button>
           </div>
           <a href="https://www.youtube.com/@confessionsaftacurfew" target="_blank" class="btn-primary" style="display:inline-block; margin-top:20px; font-size:0.75rem; padding:12px 28px;">Watch All Episodes on YouTube</a>
           <a href="https://open.spotify.com/show/092lVhw1V06pf9ZdpHWD9o" target="_blank" class="btn-primary" style="display:inline-block; margin-top:12px; font-size:0.75rem; padding:12px 28px; background:linear-gradient(135deg,#1DB954,#148a3d); box-shadow:0 4px 20px rgba(29,185,84,0.35);">Watch &amp; Listen on Spotify</a>
+<div id="quick" class="quick">
+    <div class="quick-grid">
+      <a href="#confess" class="q-card"><span class="q-ic">&#9742;</span><span class="q-t">Confess</span><span class="q-s">Call the hotline or leave a voicemail</span></a>
+      <a href="#merch" class="q-card hot"><span class="q-ic">&#9986;</span><span class="q-t">Shop The Sale</span><span class="q-s">Up to 67% off the Curfew Collection</span></a>
+      <a href="#game" class="q-card"><span class="q-ic">&#127918;</span><span class="q-t">Play The Game</span><span class="q-s">Make It Rain Before Curfew</span></a>
+      <a href="#listen" class="q-card"><span class="q-ic">&#9654;</span><span class="q-t">All Episodes</span><span class="q-s">19 episodes on YouTube and Spotify</span></a>
+    </div>
+  </div>
         </div>
 
         <!-- COUNTDOWN + CALENDAR -->
@@ -1177,233 +1219,34 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
   </script>
-
-  <!-- HOSTS -->
-  <section id="hosts" style="padding: 80px 20px; position: relative; z-index: 1; background: linear-gradient(to bottom, var(--purple-deep), rgba(61,0,104,0.3), var(--purple-deep));">
-    <div class="container">
-      <div style="display: flex; flex-direction: column; align-items: center; text-align: center;" class="reveal">
-        <span class="section-label">Your Hosts</span>
-        <h2 class="section-title">Buhzz Taylor & Luv Bug</h2>
-        <div class="divider" style="margin: 16px auto 40px;"></div>
-        <div style="position: relative; display: flex; justify-content: center; align-items: center; width: 100%;">
-          <div style="position: absolute; width: 80%; height: 80%; background: radial-gradient(ellipse at center, rgba(255,45,143,0.4) 0%, rgba(123,0,204,0.25) 50%, transparent 75%); filter: blur(40px); z-index: 0; animation: glowPulse 3s ease-in-out infinite;"></div>
-          <img
-            src="host.png"
-            alt="Buhzz Taylor and Luv Bug"
-            loading="eager"
-            style="position: relative; z-index: 1; width: 90%; max-width: 480px; height: auto; display: block; object-fit: contain; filter: drop-shadow(0 0 25px rgba(255,45,143,0.8)) drop-shadow(0 0 50px rgba(123,0,204,0.5)); animation: float 6s ease-in-out infinite;"
-          />
-        </div>
-        <p style="max-width: 480px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-top: 40px; padding: 0 10px;">
-          Philadelphia's most unfiltered duo. Buhzz Taylor brings the nightlife knowledge and Luv Bug brings the real experience. Together they create the conversations nobody else is brave enough to have.
-        </p>
-        <div style="display: flex; gap: 16px; margin-top: 30px; flex-wrap: wrap; justify-content: center; padding: 0 20px;">
-          <a href="https://www.instagram.com/confessionsaftacurfew" target="_blank" class="btn-secondary" style="font-size:0.75rem; padding:12px 24px;">Follow On Instagram</a>
-          <a href="#listen" class="btn-primary" style="font-size:0.75rem; padding:12px 24px;">Watch The Show</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ABOUT -->
-  <section id="about" style="padding: 100px 40px; position: relative; z-index: 1; background: linear-gradient(135deg, rgba(61,0,104,0.4), rgba(26,0,48,0.9));">
-    <div class="container">
-      <div class="reveal" style="text-align: center; margin-bottom: 60px;">
-        <span class="section-label">Who We Are</span>
-        <h2 class="section-title">Afta Curfew</h2>
-        <div class="divider" style="margin: 16px auto 30px;"></div>
-        <p style="max-width: 680px; margin: 0 auto; color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">Confessions Afta Curfew is Philadelphia's most unfiltered adult podcast. We built this show around one simple idea. The truth gets louder after curfew. When the lights go low and the guards come down people finally say what they really mean. That is where we live.</p>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 900px; margin: 0 auto;" class="reveal">
-        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,45,143,0.2); padding: 40px 30px; text-align: center;">
-          <div style="width:100px; height:100px; border-radius:50%; overflow:hidden; margin: 0 auto 20px; border: 3px solid var(--pink-hot);">
-            <img src="buhzz.jpg" alt="Buhzz Taylor" style="width:100%; height:100%; object-fit:cover; object-position: center top;"/>
-          </div>
-          <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:8px;">Buhzz Taylor</h3>
-          <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--pink-hot); margin-bottom:16px;">Host & Co Founder</p>
-          <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.7;">Former nightlife manager, booking agent and operations director turned filmmaker and podcast host. Buhzz brings over a decade of real nightlife experience to every conversation. He has seen it all from the inside and he is not afraid to say it.</p>
-        </div>
-        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,45,143,0.2); padding: 40px 30px; text-align: center;">
-          <div style="width:100px; height:100px; border-radius:50%; overflow:hidden; margin: 0 auto 20px; border: 3px solid var(--pink-hot);">
-            <img src="luvbug.jpg" alt="Luv Bug" style="width:100%; height:100%; object-fit:cover; object-position: center top;"/>
-          </div>
-          <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:8px;">Luv Bug</h3>
-          <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--pink-hot); margin-bottom:16px;">Co Host & Resident Dancer</p>
-          <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.7;">Dancer, entertainer and the emotional core of Confessions Afta Curfew. Luv Bug brings the lived experience, the real stories and the kind of honesty that makes people stop scrolling. Every episode she tells all in her signature segment Luv Tells All.</p>
-        </div>
-      </div>
-      <div style="max-width: 680px; margin: 50px auto 0; text-align: center;" class="reveal">
-        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">CAC is not just a podcast. It is a content ecosystem built for real conversations, viral moments and a community of people who are tired of surface level talk. We call them the Afta Curfew Tribe. If you found us you already belong.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- LISTEN -->
+</main>
+<main class="view" data-view="watch" id="view-watch">
   <section id="listen">
     <div class="container">
       <div class="reveal">
-        <span class="section-label">Now Playing</span>
-        <h2 class="section-title">Latest Episodes</h2>
+        <span class="section-label">Watch &amp; Listen</span>
+        <h2 class="section-title">All Episodes</h2>
         <div class="divider"></div>
-        <p class="section-desc">Real talk. No filter. No fake drama. Just raw conversations from people who actually lived it.</p>
       </div>
-      <div class="listen-grid">
-        <div style="display: flex; flex-direction: column; gap: 30px;">
-          <div class="episode-card">
-            <div class="ep-number">Episode 19, Latest</div>
-            <h3 class="ep-title">Who Got Philly Outside Part 2 ft. Mo B Outside</h3>
-            <p class="ep-desc">She's back to finish what she started. Mo B Outside, the event curator, host, and Well Crafted Podcast cohost who tells Philly where to be every week, returns to the couch with Buhzz and Luv Bug for Part 2. Now it's personal. The confessions, the games, and the stories she couldn't tell in Part 1.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/oVKqyETI6zM" title="CAC Episode 19, Who Got Philly Outside Part 2 ft. Mo B Outside" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 18</div>
-            <h3 class="ep-title">Mattress Money ft. Demon</h3>
-            <p class="ep-desc">From the pole to the set. Demon came up in the Red Door era and took that same energy to the camera. Now she's a full time mattress actress with millions of views, a professional cosplayer, and a self proclaimed gold digger. She breaks down the real money, the categories, her cutoffs, and everything the camera don't show you.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/5Yg823rzjUk" title="CAC Episode 18, Mattress Money ft. Demon" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 17</div>
-            <h3 class="ep-title">City Boyz vs City Girls Part 1 ft. Chea Makk</h3>
-            <p class="ep-desc">It's a war on the couch. Luv Bug holds it down for the City Girls, and across from her sits the General of the City Boyz himself, Philly stand up comedian and Box 29 News host Chea Makk. Who started it, who's paying on the first date, and who's really finessing who? Part 2 coming soon.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/hlXvr5Dilkk" title="CAC Episode 17, City Boyz vs City Girls Part 1 ft. Chea Makk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 16</div>
-            <h3 class="ep-title">Back On The Couch Part 1 ft. Dr. Holly &amp; Nola</h3>
-            <p class="ep-desc">The Sexy Shrink is back. Dr. Holly returns to the couch with Nola, the dancer, mystic, and artist behind ArtxOnShroomz, and for the first time ever, the men are the ones getting analyzed. Part 2 coming soon.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/qVvNRu2npZs" title="CAC Episode 16, Back On The Couch Part 1 ft. Dr. Holly and Nola" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 15</div>
-            <h3 class="ep-title">Who Got Philly Outside Part 1 ft. Mo B Outside</h3>
-            <p class="ep-desc">Every week, Philly checks her page before they check their bank account. Event curator, host, and Well Crafted Podcast cohost Mo B Outside pulls up to the couch with Buhzz and Luv Bug to break down how she went from promo to the plug, and what really happens behind the flyer before the doors open. Part 2 is out now.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/PZK11list1U" title="CAC Episode 15, Who Got Philly Outside Part 1 ft. Mo B Outside" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 14</div>
-            <h3 class="ep-title">Just Us</h3>
-            <p class="ep-desc">No guest. No filter. Just Buhzz and Luv Bug on the couch, talking the way they talk when the cameras are supposed to be off. The real ones know this is the episode where you find out who the hosts really are.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/3GXW_xTFkxs" title="CAC Episode 14, Just Us" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 13</div>
-            <h3 class="ep-title">Pretty Tax ft. Zoe</h3>
-            <p class="ep-desc">Jamaica is in the building. Model and mother Zoe, straight out of Kingston 20, sits down with Buhzz and Luv Bug to break down the Pretty Tax, the price you pay for being beautiful, foreign, and accented, and what happens when somebody tries to play the wrong one.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/VUaHWINbqkE" title="CAC Episode 13, Pretty Tax ft. Zoe" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 12</div>
-            <h3 class="ep-title">Rookies vs. Vets ft. Harley Quinn</h3>
-            <p class="ep-desc">New to the game versus been in the game, and nobody's holding back. Buhzz and Luv Bug sit down with Harley Quinn to break down what separates the rookies from the vets, in nightlife, in relationships, and in life.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/QSTFOaF65m8" title="CAC Episode 12, Rookies vs. Vets ft. Harley Quinn" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 11</div>
-            <h3 class="ep-title">Behind Every Host ft. Samantha Graham</h3>
-            <p class="ep-desc">For the first time, no dancer, no industry guest. Buhzz brings his fiancée Samantha Graham, owner of Jewelz Ov Clay and the first official sponsor of CAC, to the table. She gets real about what it's like watching her partner build this platform, then flips the script and asks Luv Bug the questions she's always wanted answered.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/HlmMiAzd8xQ" title="CAC Episode 11, Behind Every Host ft. Samantha Graham" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 10</div>
-            <h3 class="ep-title">Therapy Afta Curfew (Part 2) ft. Dr. Holly & Shea</h3>
-            <p class="ep-desc">Part 1 hit different, so we brought them back. Dr. Holly sits back down with Shea to pick up right where the couch left off, going even deeper into the conversation the Tribe hasn't stopped talking about.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/iUFWhUOW6ig" title="CAC Episode 10, Therapy Afta Curfew Part 2 ft. Dr. Holly and Shea" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 09</div>
-            <h3 class="ep-title">Are We Losing The Art Of Seduction? ft. De'Vine & Day Glo</h3>
-            <p class="ep-desc">Back in the day, dancers had to work the pole and seduce the whole room. Now it's just sections and twerking. Buhzz and Luv Bug sit down with Mistress De'Vine, a poet, performer and kink educator, alongside dancer Day Glo, to break down whether seduction is a lost art or if the game has just changed.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/UQcBUKaG_NA" title="CAC Episode 9, Are We Losing The Art Of Seduction ft. De'Vine and Day Glo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 08</div>
-            <h3 class="ep-title">(Part 2) Loose Lips Afta Dark ft. Witch Pxssy & Diosa</h3>
-            <p class="ep-desc">The conversation picked up right where it left off. Witch Pxssy and Diosa of Love are back with Buhzz and Luv Bug to finish what Part 1 started, and this time nothing is off the table.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/j2EB5V7gds4" title="CAC Episode 8, Part 2 Loose Lips Afta Dark ft. Witch Pxssy and Diosa" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 07</div>
-            <h3 class="ep-title">Price Of Attention: Who Really Has The Power ft. Jae T & Rellgz</h3>
-            <p class="ep-desc">Jae T and Rellgz pull up to break down who's really running things when attention becomes currency. Buhzz and Luv Bug get into the real cost of being wanted, and who actually holds the power once the attention hits.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/6ZgSFwgtkoI" title="CAC Episode 7, Price Of Attention ft. Jae T and Rellgz" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 06</div>
-            <h3 class="ep-title">Therapy Afta Curfew (Part 1) ft. Dr. Holly & Shea</h3>
-            <p class="ep-desc">The couch turns into a therapy session. Dr. Holly, our resident Sexy Shrink, sits down with Shea for a real conversation about what therapy looks like when the guards finally come down. No filter. No performance. Just the truth getting worked through in real time.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/FDHvRo99Kg4" title="CAC Episode 6, Therapy Afta Curfew Part 1 ft. Dr. Holly and Shea" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 05</div>
-            <h3 class="ep-title">After The Lights Come On ft. Wet Wet</h3>
-            <p class="ep-desc">The lights came on and the real conversation started. Wet Wet joins Buhzz and Luv Bug to talk about who actually earns access to the real woman behind the persona. Are men better friends than women in nightlife? Do dancers actually steal? And what does a man have to do to get past the performer?</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/TzXylh5D5iU" title="CAC Episode 5, After The Lights Come On ft. Wet Wet" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 04</div>
-            <h3 class="ep-title">Loose Lips Afta Dark (Part 1)</h3>
-            <p class="ep-desc">Two women not from around here walk into the building and everything changes. Witch Pxssy and Diosa of Love join Buhzz and Luv Bug to talk about who they really are outside the club, what people assume, and the question nobody wants to answer out loud.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/veO18W2h-Ao" title="CAC Episode 4, Loose Lips Afta Dark Part 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 03</div>
-            <h3 class="ep-title">Frauds After Dark</h3>
-            <p class="ep-desc">Fake energy. Fake money. Fake love. Former dancer Sydney Nashay joins Buhzz and Luv Bug to break down who is really using who. Plus Cash or Crash is back and hitting different.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/uDCO4ynKW8M" title="CAC Episode 3, Frauds After Dark" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 02</div>
-            <h3 class="ep-title">Wildest Things Men Say In The Club</h3>
-            <p class="ep-desc">The most delusional, audacious and flat out disrespectful things men say to dancers, plus the first ever Cash or Crash game.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/DbZsdenj74E" title="CAC Episode 2, Wildest Things Men Say In The Club" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="episode-card">
-            <div class="ep-number">Episode 01, Pilot</div>
-            <h3 class="ep-title">Who We Are Afta Curfew</h3>
-            <p class="ep-desc">We introduce the show, break down nightlife culture, expose male entitlement and have the conversations most people are too scared to have in the daytime.</p>
-            <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; margin-top:16px; border: 1px solid rgba(255,45,143,0.2);">
-              <iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/gG4P7vOVYZM" title="CAC Episode 1, Who We Are Afta Curfew" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
+      <div class="ep-links">
+        <a href="https://www.youtube.com/@confessionsaftacurfew" target="_blank" class="ep-link yt">&#9654; YouTube</a>
+        <a href="https://open.spotify.com/show/092lVhw1V06pf9ZdpHWD9o" target="_blank" class="ep-link sp">&#9679; Spotify</a>
+      </div>
+      <h3 class="row-title">New Here? Start With These 3</h3>
+      <div class="ep-row"><button class="ep-tile ep-tile-lg" data-vid="hlXvr5Dilkk" data-title="City Boyz vs City Girls Part 1 ft. Chea Makk" data-desc="It&#x27;s a war on the couch. Luv Bug holds it down for the City Girls, and across from her sits the General of the City Boyz himself, Philly stand up comedian and Box 29 News host Chea Makk. Who started it, who&#x27;s paying on the first date, and who&#x27;s really finessing who? Part 2 coming soon." data-num="Episode 17" data-tags="all parts guests" data-search="city boyz vs city girls part 1 ft. chea makk it&#x27;s a war on the couch. luv bug holds it down for the city girls, and across from her sits the general of the city boyz himself, philly stand up comedian and box 29 news host chea makk. who started it, who&#x27;s paying on the first date, and who&#x27;s really finessing who? part 2 coming soon."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/hlXvr5Dilkk/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 17</span></span><span class="ep-meta"><span class="ep-t">City Boyz vs City Girls Part 1 ft. Chea Makk</span></span></button><button class="ep-tile ep-tile-lg" data-vid="5Yg823rzjUk" data-title="Mattress Money ft. Demon" data-desc="From the pole to the set. Demon came up in the Red Door era and took that same energy to the camera. Now she&#x27;s a full time mattress actress with millions of views, a professional cosplayer, and a self proclaimed gold digger. She breaks down the real money, the categories, her cutoffs, and everything the camera don&#x27;t show you." data-num="Episode 18" data-tags="all guests" data-search="mattress money ft. demon from the pole to the set. demon came up in the red door era and took that same energy to the camera. now she&#x27;s a full time mattress actress with millions of views, a professional cosplayer, and a self proclaimed gold digger. she breaks down the real money, the categories, her cutoffs, and everything the camera don&#x27;t show you."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/5Yg823rzjUk/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 18</span></span><span class="ep-meta"><span class="ep-t">Mattress Money ft. Demon</span></span></button><button class="ep-tile ep-tile-lg" data-vid="j2EB5V7gds4" data-title="(Part 2) Loose Lips Afta Dark ft. Witch Pxssy &amp; Diosa" data-desc="The conversation picked up right where it left off. Witch Pxssy and Diosa of Love are back with Buhzz and Luv Bug to finish what Part 1 started, and this time nothing is off the table." data-num="Episode 08" data-tags="all parts guests" data-search="(part 2) loose lips afta dark ft. witch pxssy &amp; diosa the conversation picked up right where it left off. witch pxssy and diosa of love are back with buhzz and luv bug to finish what part 1 started, and this time nothing is off the table."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/j2EB5V7gds4/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 8</span></span><span class="ep-meta"><span class="ep-t">(Part 2) Loose Lips Afta Dark ft. Witch Pxssy & Diosa</span></span></button></div>
+      <div class="ep-tools">
+        <input id="epSearch" type="search" placeholder="Search episodes or guests" aria-label="Search episodes">
+        <div class="chips">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="guests">Guests</button>
+          <button class="chip" data-f="parts">Part 1 &amp; 2</button>
+          <button class="chip" data-f="holly">Dr. Holly</button>
+          <button class="chip" data-f="hosts">Just Us</button>
         </div>
-        <div class="platform-links">
+      </div>
+      <div class="ep-grid" id="epGrid"><button class="ep-tile" data-vid="oVKqyETI6zM" data-title="Who Got Philly Outside Part 2 ft. Mo B Outside" data-desc="She&#x27;s back to finish what she started. Mo B Outside, the event curator, host, and Well Crafted Podcast cohost who tells Philly where to be every week, returns to the couch with Buhzz and Luv Bug for Part 2. Now it&#x27;s personal. The confessions, the games, and the stories she couldn&#x27;t tell in Part 1." data-num="Episode 19, Latest" data-tags="all parts guests" data-search="who got philly outside part 2 ft. mo b outside she&#x27;s back to finish what she started. mo b outside, the event curator, host, and well crafted podcast cohost who tells philly where to be every week, returns to the couch with buhzz and luv bug for part 2. now it&#x27;s personal. the confessions, the games, and the stories she couldn&#x27;t tell in part 1."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/oVKqyETI6zM/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 19</span></span><span class="ep-meta"><span class="ep-t">Who Got Philly Outside Part 2 ft. Mo B Outside</span></span></button><button class="ep-tile" data-vid="5Yg823rzjUk" data-title="Mattress Money ft. Demon" data-desc="From the pole to the set. Demon came up in the Red Door era and took that same energy to the camera. Now she&#x27;s a full time mattress actress with millions of views, a professional cosplayer, and a self proclaimed gold digger. She breaks down the real money, the categories, her cutoffs, and everything the camera don&#x27;t show you." data-num="Episode 18" data-tags="all guests" data-search="mattress money ft. demon from the pole to the set. demon came up in the red door era and took that same energy to the camera. now she&#x27;s a full time mattress actress with millions of views, a professional cosplayer, and a self proclaimed gold digger. she breaks down the real money, the categories, her cutoffs, and everything the camera don&#x27;t show you."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/5Yg823rzjUk/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 18</span></span><span class="ep-meta"><span class="ep-t">Mattress Money ft. Demon</span></span></button><button class="ep-tile" data-vid="hlXvr5Dilkk" data-title="City Boyz vs City Girls Part 1 ft. Chea Makk" data-desc="It&#x27;s a war on the couch. Luv Bug holds it down for the City Girls, and across from her sits the General of the City Boyz himself, Philly stand up comedian and Box 29 News host Chea Makk. Who started it, who&#x27;s paying on the first date, and who&#x27;s really finessing who? Part 2 coming soon." data-num="Episode 17" data-tags="all parts guests" data-search="city boyz vs city girls part 1 ft. chea makk it&#x27;s a war on the couch. luv bug holds it down for the city girls, and across from her sits the general of the city boyz himself, philly stand up comedian and box 29 news host chea makk. who started it, who&#x27;s paying on the first date, and who&#x27;s really finessing who? part 2 coming soon."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/hlXvr5Dilkk/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 17</span></span><span class="ep-meta"><span class="ep-t">City Boyz vs City Girls Part 1 ft. Chea Makk</span></span></button><button class="ep-tile" data-vid="qVvNRu2npZs" data-title="Back On The Couch Part 1 ft. Dr. Holly &amp; Nola" data-desc="The Sexy Shrink is back. Dr. Holly returns to the couch with Nola, the dancer, mystic, and artist behind ArtxOnShroomz, and for the first time ever, the men are the ones getting analyzed. Part 2 coming soon." data-num="Episode 16" data-tags="all parts holly guests" data-search="back on the couch part 1 ft. dr. holly &amp; nola the sexy shrink is back. dr. holly returns to the couch with nola, the dancer, mystic, and artist behind artxonshroomz, and for the first time ever, the men are the ones getting analyzed. part 2 coming soon."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/qVvNRu2npZs/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 16</span></span><span class="ep-meta"><span class="ep-t">Back On The Couch Part 1 ft. Dr. Holly &amp; Nola</span></span></button><button class="ep-tile" data-vid="PZK11list1U" data-title="Who Got Philly Outside Part 1 ft. Mo B Outside" data-desc="Every week, Philly checks her page before they check their bank account. Event curator, host, and Well Crafted Podcast cohost Mo B Outside pulls up to the couch with Buhzz and Luv Bug to break down how she went from promo to the plug, and what really happens behind the flyer before the doors open. Part 2 is out now." data-num="Episode 15" data-tags="all parts guests" data-search="who got philly outside part 1 ft. mo b outside every week, philly checks her page before they check their bank account. event curator, host, and well crafted podcast cohost mo b outside pulls up to the couch with buhzz and luv bug to break down how she went from promo to the plug, and what really happens behind the flyer before the doors open. part 2 is out now."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/PZK11list1U/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 15</span></span><span class="ep-meta"><span class="ep-t">Who Got Philly Outside Part 1 ft. Mo B Outside</span></span></button><button class="ep-tile" data-vid="3GXW_xTFkxs" data-title="Just Us" data-desc="No guest. No filter. Just Buhzz and Luv Bug on the couch, talking the way they talk when the cameras are supposed to be off. The real ones know this is the episode where you find out who the hosts really are." data-num="Episode 14" data-tags="all hosts" data-search="just us no guest. no filter. just buhzz and luv bug on the couch, talking the way they talk when the cameras are supposed to be off. the real ones know this is the episode where you find out who the hosts really are."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/3GXW_xTFkxs/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 14</span></span><span class="ep-meta"><span class="ep-t">Just Us</span></span></button><button class="ep-tile" data-vid="VUaHWINbqkE" data-title="Pretty Tax ft. Zoe" data-desc="Jamaica is in the building. Model and mother Zoe, straight out of Kingston 20, sits down with Buhzz and Luv Bug to break down the Pretty Tax, the price you pay for being beautiful, foreign, and accented, and what happens when somebody tries to play the wrong one." data-num="Episode 13" data-tags="all guests" data-search="pretty tax ft. zoe jamaica is in the building. model and mother zoe, straight out of kingston 20, sits down with buhzz and luv bug to break down the pretty tax, the price you pay for being beautiful, foreign, and accented, and what happens when somebody tries to play the wrong one."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/VUaHWINbqkE/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 13</span></span><span class="ep-meta"><span class="ep-t">Pretty Tax ft. Zoe</span></span></button><button class="ep-tile" data-vid="QSTFOaF65m8" data-title="Rookies vs. Vets ft. Harley Quinn" data-desc="New to the game versus been in the game, and nobody&#x27;s holding back. Buhzz and Luv Bug sit down with Harley Quinn to break down what separates the rookies from the vets, in nightlife, in relationships, and in life." data-num="Episode 12" data-tags="all guests" data-search="rookies vs. vets ft. harley quinn new to the game versus been in the game, and nobody&#x27;s holding back. buhzz and luv bug sit down with harley quinn to break down what separates the rookies from the vets, in nightlife, in relationships, and in life."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/QSTFOaF65m8/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 12</span></span><span class="ep-meta"><span class="ep-t">Rookies vs. Vets ft. Harley Quinn</span></span></button><button class="ep-tile" data-vid="HlmMiAzd8xQ" data-title="Behind Every Host ft. Samantha Graham" data-desc="For the first time, no dancer, no industry guest. Buhzz brings his fiancée Samantha Graham, owner of Jewelz Ov Clay and the first official sponsor of CAC, to the table. She gets real about what it&#x27;s like watching her partner build this platform, then flips the script and asks Luv Bug the questions she&#x27;s always wanted answered." data-num="Episode 11" data-tags="all guests" data-search="behind every host ft. samantha graham for the first time, no dancer, no industry guest. buhzz brings his fiancée samantha graham, owner of jewelz ov clay and the first official sponsor of cac, to the table. she gets real about what it&#x27;s like watching her partner build this platform, then flips the script and asks luv bug the questions she&#x27;s always wanted answered."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/HlmMiAzd8xQ/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 11</span></span><span class="ep-meta"><span class="ep-t">Behind Every Host ft. Samantha Graham</span></span></button><button class="ep-tile" data-vid="iUFWhUOW6ig" data-title="Therapy Afta Curfew (Part 2) ft. Dr. Holly &amp; Shea" data-desc="Part 1 hit different, so we brought them back. Dr. Holly sits back down with Shea to pick up right where the couch left off, going even deeper into the conversation the Tribe hasn&#x27;t stopped talking about." data-num="Episode 10" data-tags="all parts holly guests" data-search="therapy afta curfew (part 2) ft. dr. holly &amp; shea part 1 hit different, so we brought them back. dr. holly sits back down with shea to pick up right where the couch left off, going even deeper into the conversation the tribe hasn&#x27;t stopped talking about."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/iUFWhUOW6ig/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 10</span></span><span class="ep-meta"><span class="ep-t">Therapy Afta Curfew (Part 2) ft. Dr. Holly & Shea</span></span></button><button class="ep-tile" data-vid="UQcBUKaG_NA" data-title="Are We Losing The Art Of Seduction? ft. De&#x27;Vine &amp; Day Glo" data-desc="Back in the day, dancers had to work the pole and seduce the whole room. Now it&#x27;s just sections and twerking. Buhzz and Luv Bug sit down with Mistress De&#x27;Vine, a poet, performer and kink educator, alongside dancer Day Glo, to break down whether seduction is a lost art or if the game has just changed." data-num="Episode 09" data-tags="all guests" data-search="are we losing the art of seduction? ft. de&#x27;vine &amp; day glo back in the day, dancers had to work the pole and seduce the whole room. now it&#x27;s just sections and twerking. buhzz and luv bug sit down with mistress de&#x27;vine, a poet, performer and kink educator, alongside dancer day glo, to break down whether seduction is a lost art or if the game has just changed."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/UQcBUKaG_NA/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 9</span></span><span class="ep-meta"><span class="ep-t">Are We Losing The Art Of Seduction? ft. De'Vine & Day Glo</span></span></button><button class="ep-tile" data-vid="j2EB5V7gds4" data-title="(Part 2) Loose Lips Afta Dark ft. Witch Pxssy &amp; Diosa" data-desc="The conversation picked up right where it left off. Witch Pxssy and Diosa of Love are back with Buhzz and Luv Bug to finish what Part 1 started, and this time nothing is off the table." data-num="Episode 08" data-tags="all parts guests" data-search="(part 2) loose lips afta dark ft. witch pxssy &amp; diosa the conversation picked up right where it left off. witch pxssy and diosa of love are back with buhzz and luv bug to finish what part 1 started, and this time nothing is off the table."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/j2EB5V7gds4/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 8</span></span><span class="ep-meta"><span class="ep-t">(Part 2) Loose Lips Afta Dark ft. Witch Pxssy & Diosa</span></span></button><button class="ep-tile" data-vid="6ZgSFwgtkoI" data-title="Price Of Attention: Who Really Has The Power ft. Jae T &amp; Rellgz" data-desc="Jae T and Rellgz pull up to break down who&#x27;s really running things when attention becomes currency. Buhzz and Luv Bug get into the real cost of being wanted, and who actually holds the power once the attention hits." data-num="Episode 07" data-tags="all guests" data-search="price of attention: who really has the power ft. jae t &amp; rellgz jae t and rellgz pull up to break down who&#x27;s really running things when attention becomes currency. buhzz and luv bug get into the real cost of being wanted, and who actually holds the power once the attention hits."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/6ZgSFwgtkoI/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 7</span></span><span class="ep-meta"><span class="ep-t">Price Of Attention: Who Really Has The Power ft. Jae T & Rellgz</span></span></button><button class="ep-tile" data-vid="FDHvRo99Kg4" data-title="Therapy Afta Curfew (Part 1) ft. Dr. Holly &amp; Shea" data-desc="The couch turns into a therapy session. Dr. Holly, our resident Sexy Shrink, sits down with Shea for a real conversation about what therapy looks like when the guards finally come down. No filter. No performance. Just the truth getting worked through in real time." data-num="Episode 06" data-tags="all parts holly guests" data-search="therapy afta curfew (part 1) ft. dr. holly &amp; shea the couch turns into a therapy session. dr. holly, our resident sexy shrink, sits down with shea for a real conversation about what therapy looks like when the guards finally come down. no filter. no performance. just the truth getting worked through in real time."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/FDHvRo99Kg4/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 6</span></span><span class="ep-meta"><span class="ep-t">Therapy Afta Curfew (Part 1) ft. Dr. Holly & Shea</span></span></button><button class="ep-tile" data-vid="TzXylh5D5iU" data-title="After The Lights Come On ft. Wet Wet" data-desc="The lights came on and the real conversation started. Wet Wet joins Buhzz and Luv Bug to talk about who actually earns access to the real woman behind the persona. Are men better friends than women in nightlife? Do dancers actually steal? And what does a man have to do to get past the performer?" data-num="Episode 05" data-tags="all guests" data-search="after the lights come on ft. wet wet the lights came on and the real conversation started. wet wet joins buhzz and luv bug to talk about who actually earns access to the real woman behind the persona. are men better friends than women in nightlife? do dancers actually steal? and what does a man have to do to get past the performer?"><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/TzXylh5D5iU/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 5</span></span><span class="ep-meta"><span class="ep-t">After The Lights Come On ft. Wet Wet</span></span></button><button class="ep-tile" data-vid="veO18W2h-Ao" data-title="Loose Lips Afta Dark (Part 1)" data-desc="Two women not from around here walk into the building and everything changes. Witch Pxssy and Diosa of Love join Buhzz and Luv Bug to talk about who they really are outside the club, what people assume, and the question nobody wants to answer out loud." data-num="Episode 04" data-tags="all parts" data-search="loose lips afta dark (part 1) two women not from around here walk into the building and everything changes. witch pxssy and diosa of love join buhzz and luv bug to talk about who they really are outside the club, what people assume, and the question nobody wants to answer out loud."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/veO18W2h-Ao/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 4</span></span><span class="ep-meta"><span class="ep-t">Loose Lips Afta Dark (Part 1)</span></span></button><button class="ep-tile" data-vid="uDCO4ynKW8M" data-title="Frauds After Dark" data-desc="Fake energy. Fake money. Fake love. Former dancer Sydney Nashay joins Buhzz and Luv Bug to break down who is really using who. Plus Cash or Crash is back and hitting different." data-num="Episode 03" data-tags="all" data-search="frauds after dark fake energy. fake money. fake love. former dancer sydney nashay joins buhzz and luv bug to break down who is really using who. plus cash or crash is back and hitting different."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/uDCO4ynKW8M/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 3</span></span><span class="ep-meta"><span class="ep-t">Frauds After Dark</span></span></button><button class="ep-tile" data-vid="DbZsdenj74E" data-title="Wildest Things Men Say In The Club" data-desc="The most delusional, audacious and flat out disrespectful things men say to dancers, plus the first ever Cash or Crash game." data-num="Episode 02" data-tags="all hosts" data-search="wildest things men say in the club the most delusional, audacious and flat out disrespectful things men say to dancers, plus the first ever cash or crash game."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/DbZsdenj74E/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 2</span></span><span class="ep-meta"><span class="ep-t">Wildest Things Men Say In The Club</span></span></button><button class="ep-tile" data-vid="gG4P7vOVYZM" data-title="Who We Are Afta Curfew" data-desc="We introduce the show, break down nightlife culture, expose male entitlement and have the conversations most people are too scared to have in the daytime." data-num="Episode 01, Pilot" data-tags="all hosts" data-search="who we are afta curfew we introduce the show, break down nightlife culture, expose male entitlement and have the conversations most people are too scared to have in the daytime."><span class="ep-thumb" style="background-image:url(https://i.ytimg.com/vi/gG4P7vOVYZM/hqdefault.jpg)"><span class="ep-play">&#9654;</span><span class="ep-badge">EP 1</span></span><span class="ep-meta"><span class="ep-t">Who We Are Afta Curfew</span></span></button></div>
+      <p class="ep-none" id="epNone" style="display:none">No episodes match that yet.</p>
+      <div class="platform-links">
           <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px;">Listen & Watch On</p>
           <a href="https://www.youtube.com/@confessionsaftacurfew" target="_blank" class="platform-btn">
             <span class="platform-icon">▶</span> YouTube
@@ -1421,11 +1264,10 @@
             <span class="platform-icon">◎</span> Apple Podcasts, Coming Soon
           </span>
         </div>
-      </div>
     </div>
   </section>
-
-  <!-- CONFESS -->
+</main>
+<main class="view" data-view="confess" id="view-confess">
   <section id="confess">
     <div class="container">
       <div class="reveal">
@@ -1459,7 +1301,6 @@
     </div>
   </section>
 
-  <!-- ASK -->
   <section id="ask">
     <div class="container">
       <div class="reveal">
@@ -1524,41 +1365,24 @@
       </div>
     </div>
   </section>
-
-  <!-- BOOK -->
-  <section id="book">
+</main>
+<main class="view" data-view="shop" id="view-shop">
+  <section id="merch"><div class="sale-banner"><span class="sb-k">New Year Sale</span><span class="sb-t">Up To 67% Off</span><span class="sb-s">Hoodies, tees, mugs, hats and stickers. Prices already cut.</span></div>
     <div class="container">
       <div class="reveal">
-        <span class="section-label">Work With Us</span>
-        <h2 class="section-title">Book Buhzz</h2>
-        <div class="divider" style="margin: 20px auto 40px;"></div>
-        <p class="section-desc" style="margin: 0 auto;">Appearances, speaking engagements, event hosting, podcast collaborations and production services through XLNZ Productions. Let us bring the CAC energy to your platform.</p>
+        <span class="section-label">Represent</span>
+        <h2 class="section-title">Curfew Collections</h2>
+        <div class="divider" style="margin: 20px auto 0;"></div>
       </div>
-      <div class="book-grid reveal">
-        <div class="book-card">
-          <span class="book-icon">🎙️</span>
-          <h3>Podcast Guest</h3>
-          <p>Bring Buhzz or Luv Bug to your show for a real unfiltered conversation your audience will not forget.</p>
-        </div>
-        <div class="book-card">
-          <span class="book-icon">🎬</span>
-          <h3>Event Hosting</h3>
-          <p>Live events, panels, nightlife appearances and anything that needs CAC energy in the building.</p>
-        </div>
-        <div class="book-card">
-          <span class="book-icon">🎥</span>
-          <h3>XLNZ Productions</h3>
-          <p>Full production services for your next creative project. Film, podcast, content and more.</p>
-        </div>
-      </div>
-      <div class="reveal">
-        <a href="mailto:BookBuhzz@gmail.com" class="btn-primary" style="display:inline-block;">Send Booking Inquiry</a>
-        <p style="margin-top: 16px; font-size:0.75rem; color:var(--text-muted); letter-spacing:2px; text-transform:uppercase;">BookBuhzz@gmail.com</p>
+      <div class="merch-coming reveal">
+        <h3>SHOP THE COLLECTION</h3>
+        <p>Official CAC merch is live. Shirts, hats, mugs and more. Tribe members get early access to every new flavor drop before it goes public.</p>
+        <a href="https://confessions-afta-curfew-shop.fourthwall.com" target="_blank" class="btn-primary" style="display:inline-block;">Shop Afta Curfew Now</a>
       </div>
     </div>
   </section>
-
-  <!-- TRIBE -->
+</main>
+<main class="view" data-view="tribe" id="view-tribe">
   <section id="tribe">
     <div class="container">
       <div class="tribe-grid">
@@ -1600,24 +1424,126 @@
     </div>
   </section>
 
-  <!-- MERCH -->
-  <section id="merch">
-    <div class="container">
-      <div class="reveal">
-        <span class="section-label">Represent</span>
-        <h2 class="section-title">Curfew Collections</h2>
-        <div class="divider" style="margin: 20px auto 0;"></div>
+  <section id="game" style="padding: 36px 20px 44px; position: relative; z-index: 1; background: radial-gradient(ellipse at 50% 30%, rgba(255,45,143,0.18), rgba(26,0,48,0.95) 70%); border-top: 1px solid rgba(255,45,143,0.25); border-bottom: 1px solid rgba(255,45,143,0.25);">
+    <div class="container" style="max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; text-align: center;">
+      <div style="flex: 1 1 320px; max-width: 460px;">
+        <span class="section-label" id="gameLabel">Contest Closed · Congrats @eldotgoon</span>
+        <h2 class="section-title" style="margin-top:8px;">Make It Rain Before Curfew</h2>
+        <p style="color: var(--text-muted); line-height: 1.8; margin: 14px 0 24px;">The December contest is over and <b style="color:#ffd23f">@eldotgoon</b> took home the CAC bookbag with 70,000 points. More games and giveaways are coming, so stay tuned. The game is still open. Play it, then send it to a friend and challenge them.</p>
+        <a href="game.html" id="gameBtn" class="btn-primary" style="display:inline-block; font-size:0.85rem; padding:16px 40px;">Play Now</a>
+        <a href="#" id="challengeBtn" class="btn-primary" style="display:inline-block; font-size:0.85rem; padding:16px 32px; background:linear-gradient(135deg,#ffd23f,#e6b800); color:#1a0030;" onclick="event.preventDefault(); var t='Play Make It Rain Before Curfew, the Confessions Afta Curfew game, and try to beat my score.', u='https://buhzz.com/game.html', el=this; if (navigator.share) { navigator.share({title:'The CAC Game', text:t, url:u}).catch(function(){}); } else if (navigator.clipboard) { navigator.clipboard.writeText(t+' '+u).then(function(){ el.textContent='Link Copied'; setTimeout(function(){ el.textContent='Challenge A Friend'; },2500); }); } else { prompt('Copy this and send it to a friend:', t+' '+u); }">Challenge A Friend</a>
+        <div style="margin-top:14px; font-size:0.8rem;"><a href="rules.html" style="color: var(--text-muted);">Official Rules</a></div>
       </div>
-      <div class="merch-coming reveal">
-        <h3>SHOP THE COLLECTION</h3>
-        <p>Official CAC merch is live. Shirts, hats, mugs and more. Tribe members get early access to every new flavor drop before it goes public.</p>
-        <a href="https://confessions-afta-curfew-shop.fourthwall.com" target="_blank" class="btn-primary" style="display:inline-block;">Shop Afta Curfew Now</a>
+      <img src="data:image/webp;base64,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" alt="The official Confessions Afta Curfew bookbag" style="width: 200px; max-width: 42%; height: auto; order: 2; filter: drop-shadow(0 12px 30px rgba(255,45,143,0.45));">
+    </div>
+  </section>
+</main>
+<main class="view" data-view="more" id="view-more">
+  <section id="more" class="more-menu">
+    <div class="container">
+      <span class="section-label">More</span>
+      <h2 class="section-title">Everything Else</h2>
+      <div class="more-grid">
+        <a href="#about" class="m-card">About The Show</a>
+        <a href="#hosts" class="m-card">Meet The Hosts</a>
+        <a href="#book" class="m-card">Book Buhzz</a>
+        <a href="#buhzz" class="m-card">Buhzz Taylor</a>
+        <a href="#notyourfolk" class="m-card">Not Your Folk</a>
+        <a href="#actor" class="m-card">Actor</a>
       </div>
     </div>
   </section>
 
+  <section id="hosts" style="padding: 80px 20px; position: relative; z-index: 1; background: linear-gradient(to bottom, var(--purple-deep), rgba(61,0,104,0.3), var(--purple-deep));">
+    <div class="container">
+      <div style="display: flex; flex-direction: column; align-items: center; text-align: center;" class="reveal">
+        <span class="section-label">Your Hosts</span>
+        <h2 class="section-title">Buhzz Taylor & Luv Bug</h2>
+        <div class="divider" style="margin: 16px auto 40px;"></div>
+        <div style="position: relative; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <div style="position: absolute; width: 80%; height: 80%; background: radial-gradient(ellipse at center, rgba(255,45,143,0.4) 0%, rgba(123,0,204,0.25) 50%, transparent 75%); filter: blur(40px); z-index: 0; animation: glowPulse 3s ease-in-out infinite;"></div>
+          <img
+            src="host.png"
+            alt="Buhzz Taylor and Luv Bug"
+            loading="eager"
+            style="position: relative; z-index: 1; width: 90%; max-width: 480px; height: auto; display: block; object-fit: contain; filter: drop-shadow(0 0 25px rgba(255,45,143,0.8)) drop-shadow(0 0 50px rgba(123,0,204,0.5)); animation: float 6s ease-in-out infinite;"
+          />
+        </div>
+        <p style="max-width: 480px; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-top: 40px; padding: 0 10px;">
+          Philadelphia's most unfiltered duo. Buhzz Taylor brings the nightlife knowledge and Luv Bug brings the real experience. Together they create the conversations nobody else is brave enough to have.
+        </p>
+        <div style="display: flex; gap: 16px; margin-top: 30px; flex-wrap: wrap; justify-content: center; padding: 0 20px;">
+          <a href="https://www.instagram.com/confessionsaftacurfew" target="_blank" class="btn-secondary" style="font-size:0.75rem; padding:12px 24px;">Follow On Instagram</a>
+          <a href="#listen" class="btn-primary" style="font-size:0.75rem; padding:12px 24px;">Watch The Show</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- BUHZZ TAYLOR, ACTOR & COMEDIAN -->
+  <section id="about" style="padding: 100px 40px; position: relative; z-index: 1; background: linear-gradient(135deg, rgba(61,0,104,0.4), rgba(26,0,48,0.9));">
+    <div class="container">
+      <div class="reveal" style="text-align: center; margin-bottom: 60px;">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Afta Curfew</h2>
+        <div class="divider" style="margin: 16px auto 30px;"></div>
+        <p style="max-width: 680px; margin: 0 auto; color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">Confessions Afta Curfew is Philadelphia's most unfiltered adult podcast. We built this show around one simple idea. The truth gets louder after curfew. When the lights go low and the guards come down people finally say what they really mean. That is where we live.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 900px; margin: 0 auto;" class="reveal">
+        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,45,143,0.2); padding: 40px 30px; text-align: center;">
+          <div style="width:100px; height:100px; border-radius:50%; overflow:hidden; margin: 0 auto 20px; border: 3px solid var(--pink-hot);">
+            <img src="buhzz.jpg" alt="Buhzz Taylor" style="width:100%; height:100%; object-fit:cover; object-position: center top;"/>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:8px;">Buhzz Taylor</h3>
+          <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--pink-hot); margin-bottom:16px;">Host & Co Founder</p>
+          <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.7;">Former nightlife manager, booking agent and operations director turned filmmaker and podcast host. Buhzz brings over a decade of real nightlife experience to every conversation. He has seen it all from the inside and he is not afraid to say it.</p>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,45,143,0.2); padding: 40px 30px; text-align: center;">
+          <div style="width:100px; height:100px; border-radius:50%; overflow:hidden; margin: 0 auto 20px; border: 3px solid var(--pink-hot);">
+            <img src="luvbug.jpg" alt="Luv Bug" style="width:100%; height:100%; object-fit:cover; object-position: center top;"/>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:8px;">Luv Bug</h3>
+          <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--pink-hot); margin-bottom:16px;">Co Host & Resident Dancer</p>
+          <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.7;">Dancer, entertainer and the emotional core of Confessions Afta Curfew. Luv Bug brings the lived experience, the real stories and the kind of honesty that makes people stop scrolling. Every episode she tells all in her signature segment Luv Tells All.</p>
+        </div>
+      </div>
+      <div style="max-width: 680px; margin: 50px auto 0; text-align: center;" class="reveal">
+        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">CAC is not just a podcast. It is a content ecosystem built for real conversations, viral moments and a community of people who are tired of surface level talk. We call them the Afta Curfew Tribe. If you found us you already belong.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Work With Us</span>
+        <h2 class="section-title">Book Buhzz</h2>
+        <div class="divider" style="margin: 20px auto 40px;"></div>
+        <p class="section-desc" style="margin: 0 auto;">Appearances, speaking engagements, event hosting, podcast collaborations and production services through XLNZ Productions. Let us bring the CAC energy to your platform.</p>
+      </div>
+      <div class="book-grid reveal">
+        <div class="book-card">
+          <span class="book-icon">🎙️</span>
+          <h3>Podcast Guest</h3>
+          <p>Bring Buhzz or Luv Bug to your show for a real unfiltered conversation your audience will not forget.</p>
+        </div>
+        <div class="book-card">
+          <span class="book-icon">🎬</span>
+          <h3>Event Hosting</h3>
+          <p>Live events, panels, nightlife appearances and anything that needs CAC energy in the building.</p>
+        </div>
+        <div class="book-card">
+          <span class="book-icon">🎥</span>
+          <h3>XLNZ Productions</h3>
+          <p>Full production services for your next creative project. Film, podcast, content and more.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <a href="mailto:BookBuhzz@gmail.com" class="btn-primary" style="display:inline-block;">Send Booking Inquiry</a>
+        <p style="margin-top: 16px; font-size:0.75rem; color:var(--text-muted); letter-spacing:2px; text-transform:uppercase;">BookBuhzz@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
   <section id="buhzz" style="padding: 100px 40px; position: relative; z-index: 1; background: linear-gradient(135deg, rgba(26,0,48,0.95), rgba(61,0,104,0.4));">
     <div class="container">
       <div class="reveal" style="text-align: center; margin-bottom: 60px;">
@@ -1650,14 +1576,7 @@
             </div>
           </div>
           <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border: 2px solid rgba(255,45,143,0.3); box-shadow: 0 0 40px rgba(255,45,143,0.2);">
-            <iframe
-              style="position:absolute; top:0; left:0; width:100%; height:100%;"
-              src="https://www.youtube.com/embed/-O4md_fCTJE"
-              title="Meet The Sickos, Official Teaser"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+            <button class="yt-lazy" data-vid="-O4md_fCTJE" aria-label="Play Meet The Sickos, Official Teaser" style="position:absolute; top:0; left:0; width:100%; height:100%; background-image:url(https://i.ytimg.com/vi/-O4md_fCTJE/hqdefault.jpg);"><span class="ep-play">&#9654;</span></button>
           </div>
         </div>
       </div>
@@ -1696,10 +1615,6 @@
     </div>
   </section>
 
-
-
-
-  <!-- NOT YOUR FOLK, BOOK SECTION -->
   <section id="notyourfolk" style="padding: 100px 40px; position: relative; z-index: 1; background: linear-gradient(135deg, rgba(0,0,0,0.98), rgba(26,0,48,0.95)); border-top: 1px solid rgba(255,45,143,0.15); overflow:hidden;">
     <div style="position:absolute; top:0; left:0; right:0; bottom:0; background: radial-gradient(ellipse at 30% 50%, rgba(255,45,143,0.06), transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(123,0,204,0.08), transparent 60%); pointer-events:none;"></div>
     <div class="container" style="position:relative;">
@@ -1782,7 +1697,6 @@
     </div>
   </section>
 
-  <!-- ACTOR SECTION -->
   <section id="actor" style="padding: 100px 40px; position: relative; z-index: 1; background: linear-gradient(135deg, rgba(26,0,48,0.95), rgba(61,0,104,0.4));">
     <div class="container">
       <div class="reveal" style="text-align:center; margin-bottom:60px;">
@@ -1799,14 +1713,7 @@
         <h3 style="font-family:'Bebas Neue',sans-serif; font-size:clamp(2.5rem,6vw,5rem); letter-spacing:4px; line-height:1; margin-bottom:24px; background:linear-gradient(135deg,white,#FF2D8F); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; position:relative;">Meet The Sickos</h3>
         <img src="meet-the-sickos.jpg" alt="Meet The Sickos Movie Poster" style="width:100%; max-width:420px; height:auto; object-fit:cover; border: 2px solid rgba(255,45,143,0.4); box-shadow: 0 0 60px rgba(255,45,143,0.3); margin-bottom:20px; position:relative;"/>
         <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; width:100%; max-width:420px; margin: 0 auto 30px; border: 2px solid rgba(255,45,143,0.3); box-shadow: 0 0 40px rgba(255,45,143,0.2);">
-          <iframe
-            style="position:absolute; top:0; left:0; width:100%; height:100%;"
-            src="https://www.youtube.com/embed/-O4md_fCTJE"
-            title="Meet The Sickos, Official Teaser"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+          <button class="yt-lazy" data-vid="-O4md_fCTJE" aria-label="Play Meet The Sickos, Official Teaser" style="position:absolute; top:0; left:0; width:100%; height:100%; background-image:url(https://i.ytimg.com/vi/-O4md_fCTJE/hqdefault.jpg);"><span class="ep-play">&#9654;</span></button>
         </div>
         <div style="margin: 0 auto 24px; max-width:420px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,45,143,0.4); padding:16px 20px; text-align:center;">
           <p style="font-size:0.6rem; letter-spacing:4px; text-transform:uppercase; color:#ff2d8f; margin-bottom:10px;">Screening Starts In</p>
@@ -1883,7 +1790,6 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <div class="footer-grid">
       <div class="footer-brand">
@@ -1932,6 +1838,19 @@
       </div>
     </div>
   </footer>
+</main>
+<div id="epModal" class="ep-modal" aria-hidden="true">
+  <div class="ep-modal-box" role="dialog" aria-modal="true" aria-labelledby="epmTitle">
+    <button class="ep-close" id="epClose" aria-label="Close">&times;</button>
+    <div class="ep-frame" id="epFrame"></div>
+    <div class="ep-info">
+      <div class="ep-number" id="epmNum"></div>
+      <h3 class="ep-title" id="epmTitle"></h3>
+      <p class="ep-desc" id="epmDesc"></p>
+      <div class="ep-links"><a href="https://open.spotify.com/show/092lVhw1V06pf9ZdpHWD9o" target="_blank" class="ep-link sp">&#9679; Listen on Spotify</a><a id="epmYT" href="#" target="_blank" class="ep-link yt">&#9654; Open on YouTube</a></div>
+    </div>
+  </div>
+</div>
 
   <script>
 
@@ -2034,5 +1953,83 @@
       <p style="font-size:0.75rem; color:#b899d4; font-family:'DM Sans',sans-serif; margin-top:10px; font-style:italic;">Once your $33 is sent and you have messaged Buhzz your copy is on the way.</p>
     </div>
   </div>
+<script>
+(function () {
+  var VIEWS = ['home', 'watch', 'confess', 'shop', 'tribe', 'more'];
+  function viewOf(id) {
+    if (VIEWS.indexOf(id) !== -1) return id;
+    var el = document.getElementById(id);
+    var v = el && el.closest('.view');
+    return v ? v.getAttribute('data-view') : 'home';
+  }
+  function navH() { var n = document.querySelector('nav'); return n ? n.offsetHeight : 0; }
+  function show(hash, push) {
+    var id = (hash || '').replace('#', '') || 'home';
+    var v = viewOf(id);
+    document.querySelectorAll('.view').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-view') === v); });
+    document.querySelectorAll('[data-tab]').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-tab') === v); });
+    var target = VIEWS.indexOf(id) === -1 ? document.getElementById(id) : null;
+    requestAnimationFrame(function () {
+      if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - navH() - 8, behavior: 'smooth' });
+      else window.scrollTo(0, 0);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (h === '#' || h.length < 2) return;
+    var id = h.slice(1);
+    if (VIEWS.indexOf(id) === -1 && !document.getElementById(id)) return;
+    e.preventDefault();
+    history.pushState(null, '', h);
+    show(h);
+  });
+  window.addEventListener('popstate', function () { show(location.hash); });
+  show(location.hash);
+
+  // lazy youtube players
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.yt-lazy');
+    if (!b) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + b.getAttribute('data-vid') + '?autoplay=1&rel=0';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true; f.setAttribute('frameborder', '0'); f.title = b.getAttribute('aria-label') || 'Video';
+    f.setAttribute('style', b.getAttribute('style').replace(/background-image:[^;]*;?/, ''));
+    b.replaceWith(f);
+  });
+
+  // episode modal
+  var modal = document.getElementById('epModal'), frame = document.getElementById('epFrame');
+  function openEp(t) {
+    document.getElementById('epmNum').textContent = t.getAttribute('data-num');
+    document.getElementById('epmTitle').textContent = t.getAttribute('data-title');
+    document.getElementById('epmDesc').textContent = t.getAttribute('data-desc');
+    var vid = t.getAttribute('data-vid');
+    document.getElementById('epmYT').href = 'https://www.youtube.com/watch?v=' + vid;
+    frame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + vid + '?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="' + t.getAttribute('data-title').replace(/"/g, '&quot;') + '"></iframe>';
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+  }
+  function closeEp() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); frame.innerHTML = ''; document.body.style.overflow = ''; }
+  document.addEventListener('click', function (e) { var t = e.target.closest('.ep-tile'); if (t) openEp(t); });
+  document.getElementById('epClose').onclick = closeEp;
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeEp(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeEp(); });
+
+  // search and filters
+  var q = document.getElementById('epSearch'), f = 'all';
+  function apply() {
+    var term = (q.value || '').toLowerCase().trim(), shown = 0;
+    document.querySelectorAll('#epGrid .ep-tile').forEach(function (t) {
+      var ok = t.getAttribute('data-tags').split(' ').indexOf(f) !== -1 && (!term || t.getAttribute('data-search').indexOf(term) !== -1);
+      t.style.display = ok ? '' : 'none'; if (ok) shown++;
+    });
+    document.getElementById('epNone').style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+  document.querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { document.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); }); c.classList.add('on'); f = c.getAttribute('data-f'); apply(); }; });
+})();
+</script>
 </body>
 </html>
